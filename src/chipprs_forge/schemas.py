@@ -122,6 +122,7 @@ class PGSDefinition:
     pgs_id: str
     build: str
     variants: tuple[PGSVariant, ...]
+    intercept: float = 0.0
 
     @classmethod
     def from_dict(cls, value: dict[str, Any]) -> "PGSDefinition":
@@ -134,13 +135,25 @@ class PGSDefinition:
         _validate_unique_ids((item.variant_id for item in variants), "PGS variants")
         if not variants:
             raise SchemaError("PGS: at least one variant is required")
-        return cls(str(_required(value, "pgs_id", "PGS")), str(_required(value, "build", "PGS")), variants)
+        try:
+            intercept = float(value.get("intercept", 0.0))
+        except (TypeError, ValueError) as error:
+            raise SchemaError("PGS: intercept must be numeric") from error
+        if not isfinite(intercept):
+            raise SchemaError("PGS: intercept must be finite")
+        return cls(
+            str(_required(value, "pgs_id", "PGS")),
+            str(_required(value, "build", "PGS")),
+            variants,
+            intercept,
+        )
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "schema_version": "chipprs-forge.pgs.v1",
             "pgs_id": self.pgs_id,
             "build": self.build,
+            "intercept": self.intercept,
             "variants": [variant.to_dict() for variant in self.variants],
         }
 

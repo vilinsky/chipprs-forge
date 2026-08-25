@@ -32,6 +32,22 @@ class SchemaTests(unittest.TestCase):
                 {"schema_version": "chipprs-forge.pgs.v1", "pgs_id": "p", "build": "GRCh38", "variants": [variant, copy.deepcopy(variant)]}
             )
 
+    def test_rejects_nonfinite_pgs_intercept(self):
+        variant = {
+            "variant_id": "v1", "chromosome": "1", "position": 1,
+            "other_allele": "A", "effect_allele": "C", "effect_weight": 0.1, "block_id": "b",
+        }
+        with self.assertRaisesRegex(SchemaError, "intercept must be finite"):
+            PGSDefinition.from_dict(
+                {
+                    "schema_version": "chipprs-forge.pgs.v1",
+                    "pgs_id": "p",
+                    "build": "GRCh38",
+                    "intercept": float("nan"),
+                    "variants": [variant],
+                }
+            )
+
     def test_rejects_ambiguous_pair_when_requested(self):
         left = Variant("v", "1", 1, "A", "T", "b")
         with self.assertRaisesRegex(SchemaError, "ambiguous"):

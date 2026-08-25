@@ -83,6 +83,15 @@ class CompilerTests(unittest.TestCase):
         self.assertEqual(indices, [1, 2])
         self.assertEqual([item["variant_id"] for item in audit], ["v1", "v2"])
 
+    def test_source_pgs_intercept_shifts_truth_score(self):
+        payload = load_pgs(self.paths["pgs"]).to_dict()
+        payload["intercept"] = 3.25
+        pgs = type(load_pgs(self.paths["pgs"])).from_dict(payload)
+        matrix = load_matrix(self.paths["validation_pgs"])
+        shifted = truth_score(pgs, matrix)
+        baseline = truth_score(load_pgs(self.paths["pgs"]), matrix)
+        self.assertTrue(all(abs(left - right - 3.25) < 1e-12 for left, right in zip(shifted, baseline)))
+
 
 if __name__ == "__main__":
     unittest.main()

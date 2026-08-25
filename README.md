@@ -22,7 +22,8 @@ For each block the compiler:
 4. constructs a deterministic OMP sparse path capped at 32 learned proxies;
 5. selects the smallest support whose validation NMSE is at most 2% above the
    dense validation NMSE; and
-6. emits a conventional effect-allele/weight file plus an intercept.
+6. emits a conventional effect-allele/weight file plus an intercept, while
+   retaining any source-score constant from upstream allele recoding.
 
 If the capped sparse path never reaches the relative 2% fidelity threshold,
 the run is recorded as blocked and cannot produce a freeze token. Candidate

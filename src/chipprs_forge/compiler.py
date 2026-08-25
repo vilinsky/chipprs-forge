@@ -57,7 +57,7 @@ def _effect_dosage(matrix: GenotypeMatrix, variant: PGSVariant) -> list[float]:
 
 
 def truth_score(pgs: PGSDefinition, matrix: GenotypeMatrix) -> list[float]:
-    output = [0.0] * len(matrix.samples)
+    output = [pgs.intercept] * len(matrix.samples)
     for variant in pgs.variants:
         for index, dosage in enumerate(_effect_dosage(matrix, variant)):
             output[index] += variant.effect_weight * dosage
@@ -77,7 +77,7 @@ def _direct_coefficients(
     array: ArrayManifest,
 ) -> tuple[float, dict[str, float], set[str]]:
     array_by_id = {variant.variant_id: variant for variant in array.variants}
-    intercept = 0.0
+    intercept = pgs.intercept
     coefficients: dict[str, float] = {}
     direct_ids: set[str] = set()
     for variant in pgs.variants:

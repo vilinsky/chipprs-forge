@@ -6,8 +6,10 @@ strictly by the package.
 
 ## PGS
 
-Schema `chipprs-forge.pgs.v1` contains `pgs_id`, `build`, and `variants`. Each
-variant requires `variant_id`, `chromosome`, one-based `position`,
+Schema `chipprs-forge.pgs.v1` contains `pgs_id`, `build`, an optional finite
+`intercept` (default `0`), and `variants`. The intercept preserves constants
+introduced when an upstream score is converted to the declared effect-allele
+coding. Each variant requires `variant_id`, `chromosome`, one-based `position`,
 `effect_allele`, `other_allele`, numeric `effect_weight`, and `block_id`.
 
 ## Array manifest
@@ -45,4 +47,3 @@ PGS-impute, Minimac4, frozen projection v1.2, and best-tag substitution remain
 external preregistered comparators. Their ordered score vector can be attached
 to a report through `chipprs_forge.compiler.attach_external_comparator`; no
 third-party implementation is vendored or re-created.
-
