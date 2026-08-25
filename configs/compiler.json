@@ -1,0 +1,11 @@
+{
+  "protocol_version": "v1.1",
+  "protocol_sha256": "a6452ac660a0b48196f604cf9c53433c38e56bb41469fe8ae9ee52914c8c9c9b",
+  "ridge_alphas": [0.0001, 0.001, 0.01, 0.1, 1.0],
+  "dense_relative_tolerance": 0.02,
+  "reject_ambiguous_alleles": true,
+  "max_support_fraction": 0.25,
+  "max_candidates_per_block": 128,
+  "max_sparse_support": 32,
+  "numerical_tolerance": 1e-12
+}

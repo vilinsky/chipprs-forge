@@ -1,0 +1,16 @@
+{
+  "schema_version": "chipprs-forge.synthetic-config.v1",
+  "seed": 260826,
+  "build": "GRCh38",
+  "chromosome": "22",
+  "block_count": 3,
+  "pgs_variants_per_block": 4,
+  "array_variants_per_block": 12,
+  "samples": {
+    "reference": 36,
+    "train": 48,
+    "validation": 36,
+    "locked_test": 36
+  },
+  "ancestries": ["AFR", "EAS", "EUR"]
+}
